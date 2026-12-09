@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA STORE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080e18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1c2c3b;
+  position: sticky;
+  top: 0;
+  background: #080e18;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #20d6c5;
+  letter-spacing: 2px;
+}
+
+.cart {
+  background: #152536;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cart:hover {
+  background: #1f364d;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #101f30, #092b35);
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #20d6c5;
+}
+
+.hero p {
+  color: #b5c4d3;
+  line-height: 1.7;
+}
+
+.hero button {
+  margin-top: 24px;
+  padding: 14px 25px;
+  background: #20d6c5;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+}
+
+.instructions {
+  background: #152536;
+  border-left: 3px solid #20d6c5;
+  padding: 15px 6%;
+  margin: 20px 6%;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 35px 6%;
+}
+
+.section-title {
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.categories {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  padding: 10px 18px;
+  border: 1px solid #20d6c5;
+  background: transparent;
+  color: #20d6c5;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cat-btn:hover, .cat-btn.active {
+  background: #20d6c5;
+  color: #080e18;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: #111d2b;
+  border: 1px solid #24384b;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #20d6c5;
+}
+
+.product-img {
+  height: 160px;
+  overflow: hidden;
+  background: #132034;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.product-img:hover {
+  opacity: 0.85;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  margin-bottom: 9px;
+  font-size: 16px;
+}
+
+.product-info p {
+  color: #9eafc0;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.price {
+  color: #20d6c5;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 10px 0 15px;
+}
+
+.product button, .checkout, .close, .whatsapp {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #20d6c5;
+  color: #07141a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.product button:active, .checkout:active {
+  opacity: .7;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: white;
+  margin-top: 15px;
+}
+
+.cart-panel {
+  display: none;
+  background: #111d2b;
+  margin: 20px 6%;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #294456;
+}
+
+.cart-panel h2 {
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #26394a;
+}
+
+.remove {
+  color: #ff8a8a;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 21px;
+  color: #20d6c5;
+  margin: 18px 0;
+}
+
+.contact-section {
+  background: #111d2b;
+  margin: 40px 6%;
+  padding: 30px;
+  border-radius: 13px;
+  border: 1px solid #24384b;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8396a8;
+  border-top: 1px solid #1c2c3b;
+  font-size: 13px;
+}
+
+/* Modal untuk gambar besar */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(32, 214, 197, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.modal-close:hover {
+  color: #20d6c5;
+}
+
+.modal-hint {
+  position: absolute;
+  bottom: 30px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+@media(max-width: 700px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .product-img {
+    height: 120px;
+  }
+
+  .container {
+    padding: 25px 4%;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+}
+
+@media(max-width: 370px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA</div>
+  <div class="cart" onclick="toggleCart()">
+    🛒 Troli (<span id="count">0</span>)
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Welcome to <span>NEXORA</span></h1>
+  <p>
+    Semua Produk Hanya <span style="color:#20d6c5; font-weight:bold;">RM1.00</span> Sebuah! 🎉<br>
+    Klik gambar untuk lihat dengan jelas.
+  </p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    Mula Belanja
+  </button>
+</section>
+
+<div class="instructions">
+  <strong>📌 Cara Pesanan:</strong> Klik gambar → Tambah ke Troli → Tekan "Pesan Melalui WhatsApp" → Hantar bukti bayar → Fail dihantar segera!
+</div>
+
+<section class="container" id="shop">
+  <h2 class="section-title">Semua Produk — RM1.00 Sahaja!</h2>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterAll()">Semua</button>
+    <button class="cat-btn" onclick="filterCars()">Automotif</button>
+    <button class="cat-btn" onclick="filterDesign()">Design</button>
+    <button class="cat-btn" onclick="filterTemplate()">Template</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="cart-panel" id="cartPanel">
+  <h2>Troli Belanja Anda</h2>
+  <div id="cartItems"></div>
+  <div class="total" id="total">Jumlah: RM0.00</div>
+  <button class="checkout" onclick="checkout()">
+    ✅ Pesan Melalui WhatsApp
+  </button>
+  <br><br>
+  <button class="close" onclick="toggleCart()">
+    Tutup
+  </button>
+</section>
+
+<section class="contact-section">
+  <h2 class="section-title">📞 Hubungi Kami</h2>
+  <p>Ada sebarang pertanyaan? Hubungi kami terus melalui WhatsApp!</p>
+  <button class="whatsapp" onclick="window.open('https://wa.me/60109301697')">💬 Mesej WhatsApp</button>
+</section>
+
+<footer>
+  <p>© 2026 NEXORA STORE — Semua RM1 Sahaja!</p>
+  <p>Digital Products • Simple • Smart</p>
+</footer>
+
+<!-- Modal untuk gambar besar -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <span class="modal-close">&times;</span>
+  <img class="modal-content" id="modalImg">
+  <p class="modal-hint">Klik mana-mana untuk tutup</p>
+</div>
+
+<script>
+const WA_NUMBER = "60109301697";
+
+const products = [
+  {
+    id: 1,
+    name: "Car Wallpaper Pack",
+    description: "Koleksi wallpaper kereta HD untuk telefon.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcslcPy8MAnKjTQuEHKre9mURLePj3qWwDAwaLeoNfTppvxUYJPLWBZjs&s=10",
+    cat: "car"
+  },
+  {
+    id: 2,
+    name: "Phone Wallpaper",
+    description: "Wallpaper minimalis dan premium untuk skrin kunci.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTtfU5PoKqLcFn-yCTK6ci3czkla1_AKjXZoI8iBogUQ&s=10",
+    cat: "design"
+  },
+  {
+    id: 3,
+    name: "Digital Planner",
+    description: "PDF template perancangan harian & mingguan.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTamRp_LrwWGDSAQnOBaKAS2Wrz5RfLf94xLH9oUBgs0w&s=10",
+    cat: "template"
+  },
+  {
+    id: 4,
+    name: "Social Media Kit",
+    description: "Canva template untuk Instagram & Facebook.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF0xKqeYODmtbBbSlu8WoiMpweuD1CWQyiNArVp0_4GQ&s=10",
+    cat: "design"
+  },
+  {
+    id: 5,
+    name: "Car Poster Pack",
+    description: "Poster automotif resolusi tinggi untuk dicetak.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2xvUjJBHJuRvGC-PHGGUAw8KWpfZbq06rWf3kbWYmy7MUmye1eOypymx6&s=10",
+    cat: "car"
+  },
+  {
+    id: 6,
+    name: "Creator Starter Kit",
+    description: "Semua aset asas untuk pencipta kandungan baru.",
+    price: 1,
+    image: "https://i.etsystatic.com/63390410/r/il/491bce/7466105646/il_fullxfull.7466105646_clqx.jpg",
+    cat: "template"
+  },
+  {
+    id: 7,
+    name: "Art Print Bundle",
+    description: "Set gambar seni berkualiti tinggi untuk hiasan.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFIQaO6_tqjEPWsHjSab6_X2s2p7m2OVu_PJ9zqB31Cg&s=10",
+    cat: "design"
+  },
+  {
+    id: 8,
+    name: "JDM Wallpaper Set",
+    description: "Koleksi gambar kereta JDM legenda resolusi penuh.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPFviClgBR6qYB7hEpmfmkxqj0MWewq9c-08u6yF0W3A&s=10",
+    cat: "car"
+  },
+  {
+    id: 9,
+    name: "Weekly Planner Pro",
+    description: "Template perancangan mingguan lengkap dengan nota.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqtN7iwIeChERcXhXK9fnKLRfR1OIUzcz9VDQBMDDU9w&s=10",
+    cat: "template"
+  },
+  {
+    id: 10,
+    name: "Minimalist Art",
+    description: "Koleksi rekaan seni ringkas dan elegan.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRReWYTvaSWAkWVoiTefL48xupcID9wNmfsFwg4zYWx944gKvxFS-hDj7s&s=10",
+    cat: "design"
+  },
+  {
+    id: 11,
+    name: "Sports Car Collection",
+    description: "Gambar kereta sukan mewah dalam pelbagai gaya.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7LP4-6cm-TTLOfCXapCyKtd98jYbfkhsPbL47s9oT5w&s=10",
+    cat: "car"
+  },
+  {
+    id: 12,
+    name: "Digital Journal",
+    description: "Buku nota digital untuk catatan harian yang kemas.",
+    price: 1,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX1PPBXDb9gWe8rLntFXf-NH8YePxe7UlJgeUqR256kkBL44RXp6synB0&s=10",
+    cat: "template"
+  }
+];
+
+let cart = [];
+let currentFilter = "all";
+
+// Fungsi untuk buka gambar besar
+function openModal(imgSrc) {
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+  modal.style.display = "flex";
+  modalImg.src = imgSrc;
+  document.body.style.overflow = "hidden";
+}
+
+// Fungsi untuk tutup gambar besar
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+function renderProducts() {
+  const area = document.getElementById("products");
+  let filtered = products;
+
+  if(currentFilter === "car") filtered = products.filter(p => p.cat === "car");
+  if(currentFilter === "design") filtered = products.filter(p => p.cat === "design");
+  if(currentFilter === "template") filtered = products.filter(p => p.cat === "template");
+
+  area.innerHTML = filtered.map(p => `
+    <div class="product">
+      <div class="product-img" onclick="openModal('${p.image}')" title="Klik untuk lihat gambar besar">
+        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x300/132034/ffffff?text=${encodeURIComponent(p.name)}'">
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <div class="price">RM${p.price.toFixed(2)}</div>
+        <button onclick="addToCart(${p.id})">
+          Tambah ke Troli
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterAll() {
+  currentFilter = "all";
+  renderProducts();
+  updateActiveBtn(event.target);
+}
+function filterCars() {
+  currentFilter = "car";
+  renderProducts();
+  updateActiveBtn(event.target);
+}
+function filterDesign() {
+  currentFilter = "design";
+  renderProducts();
+  updateActiveBtn(event.target);
+}
+function filterTemplate() {
+  currentFilter = "template";
+  renderProducts();
+  updateActiveBtn(event.target);
+}
+
+function updateActiveBtn(activeBtn) {
+  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+  activeBtn.classList.add('active');
+}
+
+function addToCart(id) {
+  const item = products.find(p => p.id === id);
+  cart.push(item);
+  updateCart();
+  alert("✅ Ditambah: " + item.name + " — RM1.00");
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("count").textContent = cart.length;
+
+  const area = document.getElementById("cartItems");
+
+  if (cart.length === 0) {
+    area.innerHTML = "<p>Troli anda kosong.</p>";
+  } else {
+    area.innerHTML = cart.map((p, i) => `
+      <div class="cart-item">
+        <span>${i+1}. ${p.name} — RM1.00</span>
+        <button class="remove" onclick="removeItem(${i})">Buang</button>
+      </div>
+    `).join("");
+  }
+
+  const total = cart.reduce((sum, p) => sum + p.price, 0);
+  document.getElementById("total").textContent = "Jumlah: RM" + total.toFixed(2);
+}
+
+function toggleCart() {
+  const panel = document.getElementById("cartPanel");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+  updateCart();
+  if (panel.style.display === "block") {
+    panel.scrollIntoView({behavior: "smooth"});
+  }
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("⚠️ Troli anda kosong! Sila pilih produk dahulu.");
+    return;
+  }
+
+  let msg = "🛒 PESANAN NEXORA STORE — SEMUA RM1.00!\n\n";
+  let total = 0;
+  cart.forEach((p, i) => {
+    msg += (i+1) + ". " + p.name + " — RM1.00\n";
+    total += p.price;
+  });
+  msg += "\n💰 JUMLAH: RM" + total.toFixed(2);
+  msg += "\n✅ Sila hantar bukti bayar, dan saya akan hantar fail awak segera!";
+  
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+  
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
